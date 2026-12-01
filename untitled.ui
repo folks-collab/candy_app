@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>450</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Анализ конфет</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #FAF5F2;
+    font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+    color: #2E1D17;
+}
+
+QFrame#frame,
+QFrame#frame_2,
+QFrame#frame_3,
+QFrame#frame_4,
+QFrame#frame_5 {
+    background-color: #FFFFFF;
+    border: 1px solid #E8DDD6;
+    border-radius: 10px;
+}
+
+QFrame#frame:hover,
+QFrame#frame_2:hover,
+QFrame#frame_3:hover,
+QFrame#frame_4:hover,
+QFrame#frame_5:hover {
+    border: 1px solid #C99A7E;
+}
+
+QLabel {
+    color: #5C4338;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QLabel#score_label {
+    color: #6B2D19;
+    background-color: #F4E6DD;
+    border: 1px solid #DFC2B0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 12px;
+}
+
+QLineEdit {
+    background-color: #FDF9F7;
+    border: 1px solid #DECFC5;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #2E1D17;
+    selection-background-color: #8C3B22;
+    selection-color: #FFFFFF;
+}
+
+QLineEdit:focus {
+    background-color: #FFFFFF;
+    border: 1.5px solid #8C3B22;
+}
+
+QCheckBox {
+    color: #3B261E;
+    font-size: 13px;
+    font-weight: 600;
+    spacing: 8px;
+    padding: 4px 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid #9E6B4F;
+    background-color: #FFFFFF;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #8C3B22;
+    border: 1.5px solid #8C3B22;
+}
+
+QSlider::groove:horizontal {
+    height: 7px;
+    background: #E5D5CB;
+    border-radius: 3px;
+}
+
+QSlider::sub-page:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B85A3A, stop:1 #6B2412);
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    background: #FFFFFF;
+    border: 2px solid #8C3B22;
+    width: 16px;
+    height: 16px;
+    margin: -6px 0;
+    border-radius: 9px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #FFF3EC;
+    border: 2.5px solid #5E1E0E;
+}
+
+QPushButton {
+    background-color: #8C3B22;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+QPushButton:hover {
+    background-color: #732E19;
+}
+
+QPushButton:pressed {
+    background-color: #572111;
+}
+
+QPushButton:disabled {
+    background-color: #E3D7D0;
+    color: #9C8B82;
+}
+
+QPushButton#show_best_result_btn {
+    background-color: #FFFFFF;
+    color: #6B2D19;
+    border: 1.5px solid #8C3B22;
+}
+
+QPushButton#show_best_result_btn:hover {
+    background-color: #F7ECE6;
+}
+
+QPushButton#show_best_result_btn:pressed {
+    background-color: #EAD6CB;
+}
+
+QStatusBar {
+    background-color: #F2E8E2;
+    color: #6E554B;
+    border-top: 1px solid #E2D3C9;
+    font-size: 12px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="horizontalLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>510</y>
+      <width>410</width>
+      <height>64</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="add_result_btn">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="text">
+        <string>добавить результат</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="show_best_result_btn">
+       <property name="text">
+        <string>лучший результат</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QSlider" name="horizontalSlider">
+    <property name="geometry">
+     <rect>
+      <x>95</x>
+      <y>415</y>
+      <width>260</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="orientation">
+     <enum>Qt::Horizontal</enum>
+    </property>
+   </widget>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>16</y>
+      <width>410</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Raised</enum>
+    </property>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>8</y>
+       <width>200</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>внешний вид</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="appearance_input">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>27</y>
+       <width>386</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="frame_2">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>84</y>
+      <width>410</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Raised</enum>
+    </property>
+    <widget class="QLabel" name="label_6">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>8</y>
+       <width>200</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>хрупкость глазури</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="fragility_input">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>27</y>
+       <width>386</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="frame_3">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>152</y>
+      <width>410</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Raised</enum>
+    </property>
+    <widget class="QLabel" name="label_7">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>8</y>
+       <width>200</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>плотность начинки</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="density_input">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>27</y>
+       <width>386</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="frame_4">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>288</y>
+      <width>410</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Raised</enum>
+    </property>
+    <widget class="QLabel" name="label_8">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>8</y>
+       <width>200</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>вкус глазури</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="glase_taste_input">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>27</y>
+       <width>386</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="frame_5">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>220</y>
+      <width>410</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Raised</enum>
+    </property>
+    <widget class="QLabel" name="label_9">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>8</y>
+       <width>200</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>вкус начинки</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="filling_taste_input">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>27</y>
+       <width>386</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QCheckBox" name="checkBox">
+    <property name="geometry">
+     <rect>
+      <x>140</x>
+      <y>364</y>
+      <width>175</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>хрустящая вафля</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="score_label">
+    <property name="geometry">
+     <rect>
+      <x>165</x>
+      <y>452</y>
+      <width>120</width>
+      <height>32</height>
+     </rect>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="text">
+     <string>оценка:0</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
